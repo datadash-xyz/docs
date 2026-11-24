@@ -3714,11 +3714,10 @@
               "smartMoneyPrice",
               "marketPrice",
               "yesSlippage",
-              "atRisk",
+              "value",
               "liquidity",
               "wallets",
-              "daysLeft",
-              "score"
+              "daysLeft"
             ],
             "type": "string"
           },
@@ -3762,12 +3761,6 @@
       },
       "GlobalSmartMoneyRow": {
         "properties": {
-          "atRisk": {
-            "description": "Current USD value the selected wallets hold on the favored Side — on a binary market each wallet's net leg (its Yes and No shares cancel first), on a neg-risk market the canonical bet on this outcome, or the wallet's remaining value on the rest of the field when Side is No.",
-            "format": "double",
-            "title": "At Risk",
-            "type": "number"
-          },
           "daysLeft": {
             "description": "Whole days from now until the market's end date, falling back to the event's end date when the market has none (coalesce(end_date, event_end_date) in polymarket.open_markets); negative if the end date has passed, null if neither is set",
             "format": "int32",
@@ -3794,12 +3787,6 @@
             "title": "Market Price",
             "type": "number"
           },
-          "score": {
-            "description": "Composite 0-100 conviction score for the row — the product of the percentile ranks of Edge, Wallets and At Risk across the result set, so a market only scores high when the mispricing, the crowd behind it and the money behind it all rank high.",
-            "format": "double",
-            "title": "Score",
-            "type": "number"
-          },
           "side": {
             "description": "The outcome smart money favors relative to the market — the market's own token name for the Yes side (outcomes[1]) when the cohort's implied Yes price is above the live Yes price, else the No-side token name (outcomes[2]). The badge's outcome label; direction of the Edge magnitude.",
             "title": "Side",
@@ -3809,6 +3796,12 @@
             "description": "Smart money's price for the Side outcome, the badge's \"Yes 70¢\" / \"No 78¢\" value. The cohort's implied Yes price when Side is Yes, or 1 minus it when Side is No.",
             "format": "double",
             "title": "Smart Money Price",
+            "type": "number"
+          },
+          "value": {
+            "description": "Current USD value the selected wallets hold on the favored Side — on a binary market each wallet's net leg (its Yes and No shares cancel first), on a neg-risk market the canonical bet on this outcome, or the wallet's remaining value on the rest of the field when Side is No.",
+            "format": "double",
+            "title": "Value",
             "type": "number"
           },
           "wallets": {
@@ -12078,7 +12071,7 @@
                 "orderBy": [
                   {
                     "direction": "desc",
-                    "field": "atRisk"
+                    "field": "value"
                   }
                 ],
                 "page": {
@@ -12111,11 +12104,10 @@
                             "smartMoneyPrice",
                             "marketPrice",
                             "yesSlippage",
-                            "atRisk",
+                            "value",
                             "liquidity",
                             "wallets",
-                            "daysLeft",
-                            "score"
+                            "daysLeft"
                           ],
                           "type": "string"
                         }
