@@ -191,6 +191,7 @@
               "totalPnl",
               "pnlPercentage",
               "userRank",
+              "userRankPercent",
               "currentValue"
             ],
             "type": "string"
@@ -532,6 +533,9 @@
           },
           {
             "$ref": "#/components/schemas/ActivePositionIdCondition"
+          },
+          {
+            "$ref": "#/components/schemas/ActivePositionMarketIdLookupCondition"
           }
         ],
         "title": "Condition"
@@ -656,6 +660,32 @@
           "value"
         ],
         "title": "ID",
+        "type": "object"
+      },
+      "ActivePositionMarketIdLookupCondition": {
+        "properties": {
+          "field": {
+            "enum": [
+              "marketId"
+            ],
+            "type": "string"
+          },
+          "operator": {
+            "enum": [
+              "market"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/components/schemas/MarketInnerFilter"
+          }
+        },
+        "required": [
+          "field",
+          "operator",
+          "value"
+        ],
+        "title": "Market",
         "type": "object"
       },
       "ActivePositionNumericCondition": {
@@ -1093,6 +1123,7 @@
               "realizedPnl",
               "realizedPnlPercentage",
               "userRank",
+              "userRankPercent",
               "timestampNum"
             ],
             "type": "string"
@@ -1502,6 +1533,7 @@
               "realizedPnl",
               "realizedPnlPercentage",
               "userRank",
+              "userRankPercent",
               "timestampNum"
             ],
             "type": "string"
@@ -1975,6 +2007,9 @@
           },
           {
             "$ref": "#/components/schemas/AllPositionBooleanCondition"
+          },
+          {
+            "$ref": "#/components/schemas/AllPositionMarketIdLookupCondition"
           }
         ],
         "title": "Condition"
@@ -2099,6 +2134,32 @@
           "value"
         ],
         "title": "ID",
+        "type": "object"
+      },
+      "AllPositionMarketIdLookupCondition": {
+        "properties": {
+          "field": {
+            "enum": [
+              "marketId"
+            ],
+            "type": "string"
+          },
+          "operator": {
+            "enum": [
+              "market"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/components/schemas/MarketInnerFilter"
+          }
+        },
+        "required": [
+          "field",
+          "operator",
+          "value"
+        ],
+        "title": "Market",
         "type": "object"
       },
       "AllPositionNumericCondition": {
@@ -2450,7 +2511,8 @@
               "totalPnl",
               "pnlPercentage",
               "volume",
-              "userRank"
+              "userRank",
+              "userRankPercent"
             ],
             "type": "string"
           },
@@ -2788,6 +2850,9 @@
           },
           {
             "$ref": "#/components/schemas/ClosedPositionIdCondition"
+          },
+          {
+            "$ref": "#/components/schemas/ClosedPositionMarketIdLookupCondition"
           }
         ],
         "title": "Condition"
@@ -2912,6 +2977,32 @@
           "value"
         ],
         "title": "ID",
+        "type": "object"
+      },
+      "ClosedPositionMarketIdLookupCondition": {
+        "properties": {
+          "field": {
+            "enum": [
+              "marketId"
+            ],
+            "type": "string"
+          },
+          "operator": {
+            "enum": [
+              "market"
+            ],
+            "type": "string"
+          },
+          "value": {
+            "$ref": "#/components/schemas/MarketInnerFilter"
+          }
+        },
+        "required": [
+          "field",
+          "operator",
+          "value"
+        ],
+        "title": "Market",
         "type": "object"
       },
       "ClosedPositionNumericCondition": {
@@ -4452,6 +4543,7 @@
               "pnlPercentage",
               "volume",
               "userRank",
+              "userRankPercent",
               "currentValue"
             ],
             "type": "string"
@@ -5450,6 +5542,7 @@
               "slipAbs",
               "score",
               "userRank",
+              "userRankPercent",
               "updatedAt"
             ],
             "type": "string"
@@ -7241,6 +7334,12 @@
             "format": "int32",
             "title": "Rank",
             "type": "integer"
+          },
+          "rankPercent": {
+            "description": "All-time user rank by PnL as a percent of all ranked users (1 = top 1%)",
+            "format": "float",
+            "title": "Rank Percent",
+            "type": "number"
           },
           "userId": {
             "description": "User wallet address",
