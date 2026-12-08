@@ -265,10 +265,12 @@
             "items": {
               "properties": {
                 "avgBuyingPrice": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "invested": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "isYesToken": {
                   "type": "string"
@@ -277,25 +279,28 @@
                   "type": "string"
                 },
                 "marketId": {
-                  "type": "string"
+                  "format": "int32",
+                  "type": "integer"
                 },
                 "pnlPercentage": {
-                  "type": "string"
-                },
-                "tokenName": {
-                  "type": "string"
+                  "format": "float",
+                  "type": "number"
                 },
                 "totalPnl": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "total_bought_shares": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "unrealizedPnl": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "volume": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 }
               },
               "type": "object"
@@ -765,12 +770,6 @@
           },
           "token": {
             "$ref": "#/components/schemas/TokenLookup"
-          },
-          "tokenId": {
-            "description": "The CLOB token ID representing the position.",
-            "format": "big-integer",
-            "title": "Token ID",
-            "type": "string"
           },
           "unrealizedCurrentPrice": {
             "description": "Current price of the position",
@@ -2579,10 +2578,12 @@
             "items": {
               "properties": {
                 "avgBuyingPrice": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "invested": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "isYesToken": {
                   "type": "string"
@@ -2591,22 +2592,24 @@
                   "type": "string"
                 },
                 "marketId": {
-                  "type": "string"
+                  "format": "int32",
+                  "type": "integer"
                 },
                 "pnlPercentage": {
-                  "type": "string"
-                },
-                "tokenName": {
-                  "type": "string"
+                  "format": "float",
+                  "type": "number"
                 },
                 "totalPnl": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "total_bought_shares": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "volume": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 }
               },
               "type": "object"
@@ -4617,10 +4620,12 @@
             "items": {
               "properties": {
                 "avgBuyingPrice": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "invested": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "isYesToken": {
                   "type": "string"
@@ -4629,25 +4634,28 @@
                   "type": "string"
                 },
                 "marketId": {
-                  "type": "string"
+                  "format": "int32",
+                  "type": "integer"
                 },
                 "pnlPercentage": {
-                  "type": "string"
-                },
-                "tokenName": {
-                  "type": "string"
+                  "format": "float",
+                  "type": "number"
                 },
                 "totalPnl": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "total_bought_shares": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "unrealizedPnl": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 },
                 "volume": {
-                  "type": "string"
+                  "format": "double",
+                  "type": "number"
                 }
               },
               "type": "object"
@@ -5135,7 +5143,7 @@
             "type": "boolean"
           },
           "daysLeft": {
-            "description": "Days left until market ends",
+            "description": "Whole days until the market's end date; negative once it has passed",
             "format": "int32",
             "title": "Days Left",
             "type": "integer"
@@ -11235,7 +11243,6 @@
                             "value",
                             "unrealizedPnl",
                             "roi",
-                            "tokenId",
                             "invested"
                           ],
                           "type": "string"
