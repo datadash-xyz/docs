@@ -5038,7 +5038,6 @@
               "volume",
               "volume24h",
               "liquidity",
-              "openInterest",
               "daysLeft",
               "hoursSinceCreated"
             ],
@@ -5201,12 +5200,6 @@
             "description": "Available liquidity",
             "format": "double",
             "title": "Liquidity",
-            "type": "number"
-          },
-          "openInterest": {
-            "description": "Current open interest",
-            "format": "double",
-            "title": "Open Interest",
             "type": "number"
           },
           "outcomeNames": {
